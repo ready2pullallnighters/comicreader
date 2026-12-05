@@ -25,7 +25,7 @@ the same patterns as the lecture demos (`SummaryView`, `StudentFormView`).
 - A `List` with `ForEach` over books fetched from Core Data.
 - Each row is an `HStack`: cover, then a leading-aligned `VStack` with title, author and a progress bar.
 - The progress bar is our own `ProgressBar` view built with `GeometryReader` (width × percent read).
-- `.onDelete` and an `EditButton` delete books. **+** opens the Add Book form.
+- `.onDelete` and an `EditButton` delete books, and each deleted book's `Books/<id>/` folder is removed too. **+** opens the Add Book form.
 - Tap a row to open Book Details (`NavigationLink`).
 - Sorted by the Settings choice, Recent or Title, using the fetch request's `NSSortDescriptor`.
 
@@ -39,7 +39,8 @@ the same patterns as the lecture demos (`SummaryView`, `StudentFormView`).
 
 ### 4. Add / Edit Book (`BookFormView`, sheet)
 - The same form for adding (`book == nil`) and editing, like `StudentFormView`.
-- File row: **Choose file** imports a CBZ or PDF with `.fileImporter`, then copies it into the app's Documents folder with `FileManager`.
+- File row: **Choose file** picks a CBZ or PDF with `.fileImporter`, then runs the import steps (see [Importing a book](#importing-a-book)).
+- Picking a file that is already in the library doesn't add a second copy. The form shows the existing book instead.
 - Title, author and series `TextField`s bound to `@State`, filled in `onAppear` when editing.
 - **Save** is `.disabled` until there is a file and a title. **Cancel** and **Save** dismiss the sheet.
 
@@ -90,19 +91,22 @@ Three kinds of storage, matching the Data Persistence lecture:
 | Storage | Holds |
 | --- | --- |
 | Core Data | Books and bookmarks |
-| `FileManager` | The imported CBZ and PDF files, in the app's Documents folder |
+| `FileManager` | Each book's file, extracted pages and cover, in `Documents/Books/<id>/` |
 | `UserDefaults` | Settings |
 
-### Core Data model (`TinyView.xcdatamodeld`)
+### Core Data model (`ComicReaderV2.xcdatamodeld`)
 
 ```mermaid
 erDiagram
     Book ||--o{ Bookmark : has
     Book {
+        UUID id
+        String format
+        String contentHash
         String title
         String author
         String series
-        String fileName
+        String originalFileName
         Int16 pageCount
         Int16 currentPage
         String status
@@ -117,7 +121,53 @@ erDiagram
 
 - Delete rule **Cascade** on `Book.bookmarks`, so deleting a book deletes its bookmarks.
 - `PersistenceController.shared` holds the container, the same as the lecture demo.
-- `extension Book` adds computed properties: `progress`, `statusValue: ReadingStatus`, `bookmarkList`.
+- `extension Book` adds computed properties: `progress`, `statusValue: ReadingStatus`, `formatValue: BookFormat`, `bookmarkList`, `folderURL`.
+- `id` is set once when the book is created and never changes. It names the book's folder on disk.
+- `format` is `"pdf"` or `"cbz"` (`enum BookFormat: String`).
+- `contentHash` is the SHA-256 of the imported file, used to catch duplicate imports.
+- `originalFileName` is only for display. The app never uses it to find the file.
+
+### Files on disk
+
+```
+Documents/Books/<id>/
+├── original.pdf         PDF: the file itself, nothing else
+├── original.cbz         CBZ: the file as imported
+├── pages/0001.jpg ...   CBZ: pages extracted at import, numbered in reading order
+└── cover.jpg            both: small thumbnail of the first page, for the library
+```
+
+Core Data stores only `id`, never a full path. The app's sandbox path can change between
+installs, so the folder URL is rebuilt from the Documents directory each time.
+
+### Importing a book
+
+1. Hash the picked file (SHA-256 with `CryptoKit`, read in chunks so big PDFs don't fill memory).
+2. If a `Book` with that `contentHash` already exists, stop and use that book.
+3. Create the `Book` with a new `id` and its `format`, from the file extension.
+4. Copy the file into `Books/<id>/`.
+5. CBZ only: the CBZ decoder unzips the images into `pages/`, sorted by name with natural
+   sort (`page10` comes after `page9`).
+6. Save `pageCount` and `cover.jpg`. For a PDF, both come from `PDFDocument` (PDFKit).
+
+### Reading a book
+
+The reader doesn't care about the format. When it opens a book it builds a `BookContent`:
+
+- `.pdf(PDFDocument)`: page N is rendered with `PDFPage.thumbnail(of:for:)`
+- `.images(folder: URL, pageCount: Int)`: page N is `pages/000N.jpg`
+
+`BookContent` gives `ReaderModel` a page count and an image for each page. Only its `switch`
+statements know which format a book is.
+
+Page numbers are **0-based** everywhere (`currentPage`, `Bookmark.page`), the same as PDFKit.
+The UI adds 1 when it shows them.
+
+### Test files
+
+Put test CBZ and PDF files in `samples/` (gitignored). In Debug builds on the simulator, the
+app imports everything in the folder named by the `SAMPLES_DIR` scheme environment variable
+at launch. Duplicate detection makes this safe to run every time.
 
 ## Cut from v1
 
@@ -153,6 +203,8 @@ built and working, and use the list as the outline for the presentation.
 
 ### Swift language (lecture 2)
 - [ ] `enum ReadingStatus: String, CaseIterable` stored as `Book.status`
+- [ ] `enum BookFormat: String` stored as `Book.format`
+- [ ] `enum BookContent` with associated values (`.pdf`, `.images`) used by the reader
 - [ ] Optionals from Core Data handled with `??`, `if let` and `guard let`
 - [ ] `extension Book` with computed properties: `progress`, `statusValue`, `bookmarkList`
 - [ ] Closures: `.onDelete`, button actions, sorting bookmarks
@@ -176,7 +228,7 @@ built and working, and use the list as the outline for the presentation.
 - [ ] Toolbar items: Edit, +, Edit (details), bookmark (reader)
 
 ### Core Data (lecture 9)
-- [ ] `TinyView.xcdatamodeld` with `Book` and `Bookmark` entities
+- [ ] `ComicReaderV2.xcdatamodeld` with `Book` and `Bookmark` entities
 - [ ] One-to-many relationship `Book.bookmarks`, delete rule Cascade
 - [ ] `PersistenceController.shared` like the lecture demo
 - [ ] Create: add a book, add a bookmark
@@ -186,7 +238,11 @@ built and working, and use the list as the outline for the presentation.
 
 ### Other storage (lecture 9)
 - [ ] `UserDefaults` for every setting
-- [ ] `FileManager` copies the imported CBZ or PDF into Documents
+- [ ] `FileManager` copies the imported CBZ or PDF into `Documents/Books/<id>/`
+- [ ] Deleting a book removes its folder
+- [ ] Importing the same file twice is caught by `contentHash`
+- [ ] CBZ decoder (`Decoder/`) unzips pages into `pages/`, in natural sort order
+- [ ] PDF page count and cover from PDFKit
 
 ### SwiftUI state (lecture 11)
 - [ ] `@State` + `$binding` for form `TextField`s, toggles, pickers and the slider
