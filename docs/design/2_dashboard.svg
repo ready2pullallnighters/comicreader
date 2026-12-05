@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="389" height="843" rx="44" fill="#F8F7F4" stroke="#DCD9D0"/>
+  <text x="40" y="52" font-size="16" font-weight="600" fill="#292A28">9:41</text>
+  <!-- settings gear -->
+  <circle cx="352" cy="96" r="7" fill="none" stroke="#B96543" stroke-width="2.2"/>
+  <path d="M359.0,96.0 L363.0,96.0 M356.9,100.9 L359.8,103.8 M352.0,103.0 L352.0,107.0 M347.1,100.9 L344.2,103.8 M345.0,96.0 L341.0,96.0 M347.1,91.1 L344.2,88.2 M352.0,89.0 L352.0,85.0 M356.9,91.1 L359.8,88.2" stroke="#B96543" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="352" cy="96" r="2.8" fill="none" stroke="#B96543" stroke-width="2"/>
+  <text x="20" y="142" font-size="34" font-weight="700" fill="#292A28">Library</text>
+  <rect x="16.5" y="164.5" width="357" height="551" rx="14" fill="#FFFFFF" stroke="#DCD9D0"/>
+  <!-- row 1 -->
+  <rect x="32" y="178" width="46" height="64" rx="4" fill="#6E7B8B"/>
+  <text x="94" y="198" font-size="17" font-weight="600" fill="#292A28">The Last Light</text>
+  <text x="94" y="218" font-size="14" fill="#777872">Nora Ellis</text>
+  <rect x="94" y="230" width="190" height="4" rx="2" fill="#ECEBE6"/>
+  <rect x="94" y="230" width="57" height="4" rx="2" fill="#B96543"/>
+  <text x="294" y="235" font-size="12" fill="#777872">30%</text>
+  <polyline points="352,204 358,210 352,216" fill="none" stroke="#A3A49D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="256" x2="374" y2="256" stroke="#DCD9D0"/>
+  <!-- row 2 -->
+  <rect x="32" y="270" width="46" height="64" rx="4" fill="#2E3A59"/>
+  <text x="94" y="290" font-size="17" font-weight="600" fill="#292A28">Orbit, Alone</text>
+  <text x="94" y="310" font-size="14" fill="#777872">Jules Moreno</text>
+  <rect x="94" y="322" width="190" height="4" rx="2" fill="#ECEBE6"/>
+  <rect x="94" y="322" width="118" height="4" rx="2" fill="#B96543"/>
+  <text x="294" y="327" font-size="12" fill="#777872">62%</text>
+  <polyline points="352,296 358,302 352,308" fill="none" stroke="#A3A49D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="348" x2="374" y2="348" stroke="#DCD9D0"/>
+  <!-- row 3 -->
+  <rect x="32" y="362" width="46" height="64" rx="4" fill="#7D8C6A"/>
+  <text x="94" y="382" font-size="17" font-weight="600" fill="#292A28">The Quiet Garden</text>
+  <text x="94" y="402" font-size="14" fill="#777872">Aki Tanaka</text>
+  <rect x="94" y="414" width="190" height="4" rx="2" fill="#ECEBE6"/>
+  <rect x="94" y="414" width="34" height="4" rx="2" fill="#B96543"/>
+  <text x="294" y="419" font-size="12" fill="#777872">18%</text>
+  <polyline points="352,388 358,394 352,400" fill="none" stroke="#A3A49D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="440" x2="374" y2="440" stroke="#DCD9D0"/>
+  <!-- row 4 -->
+  <rect x="32" y="454" width="46" height="64" rx="4" fill="#6B5B95"/>
+  <text x="94" y="474" font-size="17" font-weight="600" fill="#292A28">After the Rain</text>
+  <text x="94" y="494" font-size="14" fill="#777872">Mika Sato</text>
+  <rect x="94" y="506" width="190" height="4" rx="2" fill="#ECEBE6"/>
+  <rect x="94" y="506" width="84" height="4" rx="2" fill="#B96543"/>
+  <text x="294" y="511" font-size="12" fill="#777872">44%</text>
+  <polyline points="352,480 358,486 352,492" fill="none" stroke="#A3A49D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="532" x2="374" y2="532" stroke="#DCD9D0"/>
+  <!-- row 5 -->
+  <rect x="32" y="546" width="46" height="64" rx="4" fill="#2F4F3A"/>
+  <text x="94" y="566" font-size="17" font-weight="600" fill="#292A28">Wildwood</text>
+  <text x="94" y="586" font-size="14" fill="#777872">Rowan Blake</text>
+  <rect x="94" y="598" width="190" height="4" rx="2" fill="#ECEBE6"/>
+  <rect x="94" y="598" width="190" height="4" rx="2" fill="#B96543"/>
+  <text x="294" y="603" font-size="12" fill="#777872">Finished</text>
+  <polyline points="352,572 358,578 352,584" fill="none" stroke="#A3A49D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="94" y1="624" x2="374" y2="624" stroke="#DCD9D0"/>
+  <!-- row 6 -->
+  <rect x="32" y="638" width="46" height="64" rx="4" fill="#3E5A7A"/>
+  <text x="94" y="658" font-size="17" font-weight="600" fill="#292A28">Blue Hours</text>
+  <text x="94" y="678" font-size="14" fill="#777872">Léa Martin</text>
+  <rect x="94" y="690" width="190" height="4" rx="2" fill="#ECEBE6"/>
+  <text x="294" y="695" font-size="12" fill="#777872">Not started</text>
+  <polyline points="352,664 358,670 352,676" fill="none" stroke="#A3A49D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="128" y="826" width="134" height="5" rx="2.5" fill="#292A28"/>
+</svg>

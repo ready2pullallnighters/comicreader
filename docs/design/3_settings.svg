@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="389" height="843" rx="44" fill="#F8F7F4" stroke="#DCD9D0"/>
+  <text x="40" y="52" font-size="16" font-weight="600" fill="#292A28">9:41</text>
+
+  <polyline points="28,90 22,96 28,102" fill="none" stroke="#B96543" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="102" font-size="17" fill="#B96543">Library</text>
+  <text x="20" y="142" font-size="34" font-weight="700" fill="#292A28">Settings</text>
+
+  <!-- READING -->
+  <text x="32" y="188" font-size="13" fill="#777872" letter-spacing="0.5">READING</text>
+  <rect x="16.5" y="198.5" width="357" height="155" rx="14" fill="#FFFFFF" stroke="#DCD9D0"/>
+
+  <text x="32" y="230" font-size="17" fill="#292A28">Right-to-left (manga)</text>
+  <rect x="307" y="209" width="51" height="31" rx="15.5" fill="#ECEBE6"/>
+  <circle cx="322.5" cy="224.5" r="13.5" fill="#FFFFFF" stroke="#DCD9D0"/>
+  <line x1="32" y1="250" x2="374" y2="250" stroke="#DCD9D0"/>
+
+  <text x="32" y="282" font-size="17" fill="#292A28">Page layout</text>
+  <rect x="210" y="260" width="148" height="32" rx="8" fill="#ECEBE6"/>
+  <rect x="212" y="262" width="72" height="28" rx="6" fill="#FFFFFF"/>
+  <text x="248" y="281" font-size="13" font-weight="600" fill="#292A28" text-anchor="middle">Single</text>
+  <text x="321" y="281" font-size="13" fill="#292A28" text-anchor="middle">Vertical</text>
+  <line x1="32" y1="302" x2="374" y2="302" stroke="#DCD9D0"/>
+
+  <text x="32" y="334" font-size="17" fill="#292A28">Show page numbers</text>
+  <rect x="307" y="313" width="51" height="31" rx="15.5" fill="#B96543"/>
+  <circle cx="342.5" cy="328.5" r="13.5" fill="#FFFFFF"/>
+
+  <!-- LIBRARY -->
+  <text x="32" y="392" font-size="13" fill="#777872" letter-spacing="0.5">LIBRARY</text>
+  <rect x="16.5" y="402.5" width="357" height="51" rx="14" fill="#FFFFFF" stroke="#DCD9D0"/>
+  <text x="32" y="434" font-size="17" fill="#292A28">Sort books by</text>
+  <rect x="210" y="412" width="148" height="32" rx="8" fill="#ECEBE6"/>
+  <rect x="212" y="414" width="72" height="28" rx="6" fill="#FFFFFF"/>
+  <text x="248" y="433" font-size="13" font-weight="600" fill="#292A28" text-anchor="middle">Recent</text>
+  <text x="321" y="433" font-size="13" fill="#292A28" text-anchor="middle">Title</text>
+
+  <!-- DATA -->
+  <text x="32" y="492" font-size="13" fill="#777872" letter-spacing="0.5">DATA</text>
+  <rect x="16.5" y="502.5" width="357" height="51" rx="14" fill="#FFFFFF" stroke="#DCD9D0"/>
+  <text x="32" y="534" font-size="17" fill="#B96543">Reset reading progress</text>
+
+  <text x="195" y="600" font-size="13" fill="#A3A49D" text-anchor="middle">TinyView 2.0</text>
+
+  <rect x="128" y="826" width="134" height="5" rx="2.5" fill="#292A28"/>
+</svg>
