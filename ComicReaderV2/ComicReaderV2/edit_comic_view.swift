@@ -6,11 +6,53 @@
 //
 
 import SwiftUI
+import CoreData // passes comic class and context
 
 struct edit_comic_view: View {
-    var body: some View {
-        Text("Add / Edit Comic")
-            .navigationTitle("Add Comic") // title top bar Label
+    
+    private let view_context = PersistenceController.shared.container.viewContext  // connection to DB
+    
+    @State private var title_text = "" // holds whats typed
+    
+    @State private var saved_message = "" //this will flip to saved after a save
+    
+    private func save_comic() {
+        let new_comic = Comic(context: view_context) // like creating an object before writing to a file
+        new_comic.title = title_text
+        
+        new_comic.date_added = Date()
+        
+        new_comic.last_page = 0
+        
+        new_comic.book_type = "images"
+        
+        new_comic.file_name = "" //fills in all five columns for the entity Comic (think of a class assignment )
+        
+        do {
+            try view_context.save() // this actually writes it to database
+            saved_message = "Saved"
+        } catch { // if it can't throw error but DONT crash
+            print("Failed to save comic: \(error)")
+        }
     }
-}
+    var body: some View {
+        VStack(alignment: .leading, spacing:20) { // aligns text to left side with 20p space
+            
+            Text("Title")
+                .font(.headline)// bold label
+            
+            TextField("Enter title", text: $title_text)//typing box that is linked to title text ($)
+                .textFieldStyle(RoundedBorderTextFieldStyle())// rounded box to make it look nice
+            
+            Button(action: { save_comic() }) { Text("Save") } // button , first what does, second looks like
+                .disabled(title_text.isEmpty || saved_message == "Saved") //greys out box if empty or saved
+            
+            Text(saved_message) // empty until saved
+            
+            Spacer() // pushes everything to top
+        }
+        .padding()// adds spacing around edges (think css)
+        .navigationTitle("Add Comic")// adds at top 
+        }
+    }
 
