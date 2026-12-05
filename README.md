@@ -146,25 +146,57 @@ Same colors as v1: one accent color and nothing else loud.
 
 System font everywhere. 16 pt side margins, 14 pt corner radius on groups.
 
-## Course topics covered
+## Course checklist
 
-| Topic (lecture) | Where |
-| --- | --- |
-| Swift: enums, optionals, closures, extensions, structs vs classes (2) | `enum ReadingStatus: String, CaseIterable`, `book.title ?? ""`, `extension Book`, value-type views |
-| Stack views and aligned views (6) | `VStack` / `HStack` / `Spacer` on every screen |
-| List of objects (7) | Library `List` + `ForEach` + `.onDelete` |
-| Screen navigation (8) | `TabView`, `NavigationStack` + `NavigationLink`, `.sheet` |
-| Core Data (9) | `Book` and `Bookmark` entities, one-to-many relationship, fetch with sort descriptors, create, update, delete |
-| Data persistence options (9) | Core Data, `FileManager`, `UserDefaults` |
-| Swift DSL / result builders (10) | `SettingsSection` with `@ViewBuilder` content |
-| SwiftUI views and modifiers (11) | `Text`, `TextField`, `Button`, `Toggle`, `Picker`, `Slider`; `.font`, `.padding`, `.frame`, `.disabled` |
-| `@State` and bindings (11) | Form fields, settings, reader controls visibility |
-| `GeometryReader` (11) | `ProgressBar` |
-| `ObservableObject`, `@Published`, `@ObservedObject` (11) | `ReaderModel`, `@ObservedObject var book` |
+Everything here is already in the design above. Tick each box when it is
+built and working, and use the list as the outline for the presentation.
 
-### Stretch goals
+### Swift language (lecture 2)
+- [ ] `enum ReadingStatus: String, CaseIterable` stored as `Book.status`
+- [ ] Optionals from Core Data handled with `??`, `if let` and `guard let`
+- [ ] `extension Book` with computed properties: `progress`, `statusValue`, `bookmarkList`
+- [ ] Closures: `.onDelete`, button actions, sorting bookmarks
+- [ ] Structs for views, a class for `ReaderModel`
 
-| Topic | Idea |
-| --- | --- |
-| HTTP client and JSON (labs 1–3) | Back up and restore the library to the lab's Swift HTTP server |
-| Generative AI (12–13) | A Recap button on Book Details that sends your notes to the LLM backend |
+### Layout (lectures 6 and 11)
+- [ ] `VStack` + `Spacer` on the Title screen to push the button down
+- [ ] `HStack` + leading-aligned `VStack` in the library row
+- [ ] Modifiers for appearance (`.font`, `.foregroundColor`), layout (`.padding`, `.frame`) and behavior (`.disabled`)
+- [ ] `GeometryReader` in our own `ProgressBar` view
+
+### Lists (lectures 7 and 11)
+- [ ] Library `List` + `ForEach` over Core Data books
+- [ ] `.onDelete` with an `EditButton` in the toolbar
+- [ ] `ForEach(ReadingStatus.allCases)` for the status picker
+
+### Navigation (lecture 8)
+- [ ] Flat: `TabView` with Library and Settings
+- [ ] Hierarchical: `NavigationStack` + `NavigationLink`, Library → Book Details → Reader
+- [ ] Modal: Add / Edit Book as a `.sheet` with Cancel and Save
+- [ ] Toolbar items: Edit, +, Edit (details), bookmark (reader)
+
+### Core Data (lecture 9)
+- [ ] `TinyView.xcdatamodeld` with `Book` and `Bookmark` entities
+- [ ] One-to-many relationship `Book.bookmarks`, delete rule Cascade
+- [ ] `PersistenceController.shared` like the lecture demo
+- [ ] Create: add a book, add a bookmark
+- [ ] Read: `NSFetchRequest` with `NSSortDescriptor` (Recent or Title from Settings)
+- [ ] Update: edit form, status, notes, current page, last opened
+- [ ] Delete: swipe to delete a book, remove a bookmark
+
+### Other storage (lecture 9)
+- [ ] `UserDefaults` for every setting
+- [ ] `FileManager` copies the imported CBZ or PDF into Documents
+
+### SwiftUI state (lecture 11)
+- [ ] `@State` + `$binding` for form `TextField`s, toggles, pickers and the slider
+- [ ] Add and Edit share one form (`book == nil` means Add), filled in `onAppear`
+- [ ] `@ObservedObject var book: Book` on Book Details so it refreshes after an edit
+- [ ] `ReaderModel: ObservableObject` with `@Published var currentPage`
+
+### Swift DSL (lecture 10)
+- [ ] `SettingsSection` container that takes `@ViewBuilder` content
+
+### Stretch, only if everything above is done
+- [ ] HTTP + JSON (labs 1–3): back up and restore the library to the lab's Swift server
+- [ ] Generative AI (lectures 12–13): Recap button on Book Details that summarizes your notes
