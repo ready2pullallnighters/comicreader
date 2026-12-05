@@ -13,8 +13,10 @@ struct ComicReaderV2App: App {
     let persistenceController = PersistenceController.shared
 
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        WindowGroup { // this is landing page
+            NavigationView(){ //gives us back and forth ability
+                title_view() //assignment of first screen
+            }
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
         }
     }
