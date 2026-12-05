@@ -146,6 +146,49 @@ Same colors as v1: one accent color and nothing else loud.
 
 System font everywhere. 16 pt side margins, 14 pt corner radius on groups.
 
+## Working on this without a Mac
+
+SwiftUI, Core Data and the simulator only run on a Mac, so the project is split in two.
+
+**`TinyViewCore/`** is a Swift package with the app's logic and no UI: reading
+status, progress labels, sort settings, page turning (including manga
+direction) and CBZ page order. It builds and tests on Linux. The app imports it.
+
+```
+TinyViewCore/
+  Sources/TinyViewCore/   ReadingStatus, ReadingProgress, LibrarySort, PageTurner, ComicPages
+  Tests/TinyViewCoreTests/
+```
+
+Set up on Arch Linux:
+
+```bash
+yay -S swift-bin
+```
+
+Run the tests:
+
+```bash
+cd TinyViewCore && swift test
+```
+
+For editor support in VS Code, install the **Swift** extension (`swiftlang.swift-vscode`).
+
+**GitHub builds the app for you.** Every push runs `.github/workflows/build.yml`:
+
+| Job | What it does |
+| --- | --- |
+| TinyViewCore tests (Linux) | `swift test` in a Swift 6.1 container |
+| Build app and screenshot (macOS) | Runs the package tests, builds the Xcode project for the iPhone simulator, launches it and saves a screenshot |
+
+So you can edit SwiftUI code on Linux, push to a branch, and check the
+**Actions** tab for compile errors. The screenshot is under **Artifacts** at
+the bottom of the run's page.
+
+To add the package to the Xcode project (on a Mac, once): **File → Add Package
+Dependencies → Add Local…**, pick the `TinyViewCore` folder, then
+`import TinyViewCore` where it is needed.
+
 ## Course checklist
 
 Everything here is already in the design above. Tick each box when it is
@@ -157,6 +200,7 @@ built and working, and use the list as the outline for the presentation.
 - [ ] `extension Book` with computed properties: `progress`, `statusValue`, `bookmarkList`
 - [ ] Closures: `.onDelete`, button actions, sorting bookmarks
 - [ ] Structs for views, a class for `ReaderModel`
+- [ ] Shared logic in the `TinyViewCore` package, covered by XCTest unit tests
 
 ### Layout (lectures 6 and 11)
 - [ ] `VStack` + `Spacer` on the Title screen to push the button down

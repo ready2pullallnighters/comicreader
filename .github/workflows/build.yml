@@ -1,0 +1,59 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  core-linux:
+    name: TinyViewCore tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        working-directory: TinyViewCore
+        run: swift test
+
+  app-macos:
+    name: Build app and screenshot (macOS)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Run TinyViewCore tests
+        working-directory: TinyViewCore
+        run: swift test
+
+      - name: Build for the iPhone simulator
+        run: |
+          xcodebuild build \
+            -project comicreader/comicreader.xcodeproj \
+            -target comicreader \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Launch in the simulator and take a screenshot
+        run: |
+          APP="build/Debug-iphonesimulator/comicreader.app"
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -E '^ +iPhone ' | grep -oE '[0-9A-F-]{36}')
+          echo "Using simulator $DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" "$APP"
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Info.plist")
+          xcrun simctl launch "$DEVICE" "$BUNDLE_ID"
+          sleep 8
+          mkdir -p screenshots
+          xcrun simctl io "$DEVICE" screenshot screenshots/launch.png
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots
