@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+  <rect x="0.5" y="0.5" width="389" height="843" rx="44" fill="#F8F7F4" stroke="#DCD9D0"/>
+  <text x="40" y="52" font-size="16" font-weight="600" fill="#292A28">9:41</text>
+
+  <polyline points="28,90 22,96 28,102" fill="none" stroke="#B96543" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="36" y="102" font-size="17" fill="#B96543">Library</text>
+  <text x="195" y="102" font-size="17" font-weight="600" fill="#292A28" text-anchor="middle">Details</text>
+
+  <!-- cover -->
+  <rect x="135" y="130" width="120" height="170" rx="6" fill="#6E7B8B"/>
+
+  <text x="195" y="338" font-size="24" font-weight="700" fill="#292A28" text-anchor="middle">The Last Light</text>
+  <text x="195" y="362" font-size="15" fill="#777872" text-anchor="middle">Nora Ellis · 160 pages</text>
+
+  <rect x="40" y="382" width="310" height="4" rx="2" fill="#ECEBE6"/>
+  <rect x="40" y="382" width="93" height="4" rx="2" fill="#B96543"/>
+  <text x="195" y="408" font-size="13" fill="#777872" text-anchor="middle">Page 48 of 160 · 30%</text>
+
+  <!-- STATUS -->
+  <text x="32" y="452" font-size="13" fill="#777872" letter-spacing="0.5">STATUS</text>
+  <rect x="16" y="462" width="358" height="36" rx="9" fill="#ECEBE6"/>
+  <rect x="18" y="464" width="117" height="32" rx="7" fill="#FFFFFF"/>
+  <text x="76" y="485" font-size="14" font-weight="600" fill="#292A28" text-anchor="middle">Reading</text>
+  <text x="195" y="485" font-size="14" fill="#292A28" text-anchor="middle">On hold</text>
+  <text x="314" y="485" font-size="14" fill="#292A28" text-anchor="middle">Finished</text>
+
+  <!-- NOTES -->
+  <text x="32" y="536" font-size="13" fill="#777872" letter-spacing="0.5">NOTES</text>
+  <rect x="16.5" y="546.5" width="357" height="139" rx="14" fill="#FFFFFF" stroke="#DCD9D0"/>
+  <text x="32" y="576" font-size="16" fill="#292A28">Stopped at the keeper's door.</text>
+  <text x="32" y="598" font-size="16" fill="#292A28">Who left the light on?</text>
+
+  <rect x="24" y="716" width="342" height="54" rx="14" fill="#B96543"/>
+  <text x="195" y="749" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">Resume reading</text>
+
+  <rect x="128" y="826" width="134" height="5" rx="2.5" fill="#292A28"/>
+</svg>
