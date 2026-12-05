@@ -2,8 +2,6 @@
   <rect x="0.5" y="0.5" width="389" height="843" rx="44" fill="#F8F7F4" stroke="#DCD9D0"/>
   <text x="40" y="52" font-size="16" font-weight="600" fill="#292A28">9:41</text>
 
-  <polyline points="28,90 22,96 28,102" fill="none" stroke="#B96543" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="36" y="102" font-size="17" fill="#B96543">Library</text>
   <text x="20" y="142" font-size="34" font-weight="700" fill="#292A28">Settings</text>
 
   <!-- READING -->
@@ -42,5 +40,16 @@
 
   <text x="195" y="600" font-size="13" fill="#A3A49D" text-anchor="middle">TinyView 2.0</text>
 
+  <!-- tab bar -->
+  <path d="M0.5,756 L389.5,756 L389.5,800 Q389.5,843.5 346,843.5 L44,843.5 Q0.5,843.5 0.5,800 Z" fill="#F8F7F4"/>
+  <line x1="0.5" y1="756" x2="389.5" y2="756" stroke="#DCD9D0"/>
+  <rect x="107" y="771" width="5" height="18" rx="1" fill="#8E8F88"/>
+  <rect x="114" y="771" width="5" height="18" rx="1" fill="#8E8F88"/>
+  <rect x="121" y="772" width="5" height="18" rx="1" fill="#8E8F88" transform="rotate(-14 123 789)"/>
+  <text x="117" y="806" font-size="10" font-weight="500" fill="#8E8F88" text-anchor="middle">Library</text>
+  <circle cx="273" cy="780" r="6" fill="none" stroke="#B96543" stroke-width="2"/>
+  <path d="M279.0,780.0 L282.5,780.0 M277.2,784.2 L279.7,786.7 M273.0,786.0 L273.0,789.5 M268.8,784.2 L266.3,786.7 M267.0,780.0 L263.5,780.0 M268.8,775.8 L266.3,773.3 M273.0,774.0 L273.0,770.5 M277.2,775.8 L279.7,773.3" stroke="#B96543" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="273" cy="780" r="2.4" fill="none" stroke="#B96543" stroke-width="1.8"/>
+  <text x="273" y="806" font-size="10" font-weight="500" fill="#B96543" text-anchor="middle">Settings</text>
   <rect x="128" y="826" width="134" height="5" rx="2.5" fill="#292A28"/>
 </svg>

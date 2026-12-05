@@ -8,31 +8,42 @@
   <text x="370" y="102" font-size="17" fill="#B96543" text-anchor="end">Edit</text>
 
   <!-- cover -->
-  <rect x="135" y="130" width="120" height="170" rx="6" fill="#6E7B8B"/>
+  <rect x="145" y="122" width="100" height="140" rx="6" fill="#6E7B8B"/>
 
-  <text x="195" y="338" font-size="24" font-weight="700" fill="#292A28" text-anchor="middle">The Last Light</text>
-  <text x="195" y="362" font-size="15" fill="#777872" text-anchor="middle">Nora Ellis · 160 pages</text>
+  <text x="195" y="296" font-size="24" font-weight="700" fill="#292A28" text-anchor="middle">The Last Light</text>
+  <text x="195" y="320" font-size="15" fill="#777872" text-anchor="middle">Nora Ellis · 160 pages</text>
 
-  <rect x="40" y="382" width="310" height="4" rx="2" fill="#ECEBE6"/>
-  <rect x="40" y="382" width="93" height="4" rx="2" fill="#B96543"/>
-  <text x="195" y="408" font-size="13" fill="#777872" text-anchor="middle">Page 48 of 160 · 30%</text>
+  <rect x="40" y="336" width="310" height="4" rx="2" fill="#ECEBE6"/>
+  <rect x="40" y="336" width="93" height="4" rx="2" fill="#B96543"/>
+  <text x="195" y="360" font-size="13" fill="#777872" text-anchor="middle">Page 48 of 160 · 30%</text>
 
   <!-- STATUS -->
-  <text x="32" y="452" font-size="13" fill="#777872" letter-spacing="0.5">STATUS</text>
-  <rect x="16" y="462" width="358" height="36" rx="9" fill="#ECEBE6"/>
-  <rect x="18" y="464" width="117" height="32" rx="7" fill="#FFFFFF"/>
-  <text x="76" y="485" font-size="14" font-weight="600" fill="#292A28" text-anchor="middle">Reading</text>
-  <text x="195" y="485" font-size="14" fill="#292A28" text-anchor="middle">On hold</text>
-  <text x="314" y="485" font-size="14" fill="#292A28" text-anchor="middle">Finished</text>
+  <text x="32" y="398" font-size="13" fill="#777872" letter-spacing="0.5">STATUS</text>
+  <rect x="16" y="408" width="358" height="36" rx="9" fill="#ECEBE6"/>
+  <rect x="18" y="410" width="117" height="32" rx="7" fill="#FFFFFF"/>
+  <text x="76" y="431" font-size="14" font-weight="600" fill="#292A28" text-anchor="middle">Reading</text>
+  <text x="195" y="431" font-size="14" fill="#292A28" text-anchor="middle">On hold</text>
+  <text x="314" y="431" font-size="14" fill="#292A28" text-anchor="middle">Finished</text>
 
   <!-- NOTES -->
-  <text x="32" y="536" font-size="13" fill="#777872" letter-spacing="0.5">NOTES</text>
-  <rect x="16.5" y="546.5" width="357" height="139" rx="14" fill="#FFFFFF" stroke="#DCD9D0"/>
-  <text x="32" y="576" font-size="16" fill="#292A28">Stopped at the keeper's door.</text>
-  <text x="32" y="598" font-size="16" fill="#292A28">Who left the light on?</text>
+  <text x="32" y="478" font-size="13" fill="#777872" letter-spacing="0.5">NOTES</text>
+  <rect x="16.5" y="488.5" width="357" height="87" rx="14" fill="#FFFFFF" stroke="#DCD9D0"/>
+  <text x="32" y="516" font-size="16" fill="#292A28">Stopped at the keeper's door.</text>
+  <text x="32" y="538" font-size="16" fill="#292A28">Who left the light on?</text>
 
-  <rect x="24" y="716" width="342" height="54" rx="14" fill="#B96543"/>
-  <text x="195" y="749" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">Resume reading</text>
+  <!-- BOOKMARKS (Core Data relationship: one book, many bookmarks) -->
+  <text x="32" y="606" font-size="13" fill="#777872" letter-spacing="0.5">BOOKMARKS</text>
+  <rect x="16.5" y="616.5" width="357" height="87" rx="14" fill="#FFFFFF" stroke="#DCD9D0"/>
+  <path d="M32,629 H42 V647 L37,642.5 L32,647 Z" fill="#B96543"/>
+  <text x="54" y="644" font-size="16" fill="#292A28">Page 12</text>
+  <text x="358" y="644" font-size="14" fill="#777872" text-anchor="end">Nov 28</text>
+  <line x1="32" y1="660" x2="374" y2="660" stroke="#DCD9D0"/>
+  <path d="M32,673 H42 V691 L37,686.5 L32,691 Z" fill="#B96543"/>
+  <text x="54" y="688" font-size="16" fill="#292A28">Page 48</text>
+  <text x="358" y="688" font-size="14" fill="#777872" text-anchor="end">Dec 3</text>
+
+  <rect x="24" y="730" width="342" height="54" rx="14" fill="#B96543"/>
+  <text x="195" y="763" font-size="18" font-weight="600" fill="#FFFFFF" text-anchor="middle">Resume reading</text>
 
   <rect x="128" y="826" width="134" height="5" rx="2.5" fill="#292A28"/>
 </svg>
