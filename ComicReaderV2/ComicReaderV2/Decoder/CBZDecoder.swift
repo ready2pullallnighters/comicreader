@@ -18,10 +18,10 @@ import CryptoKit
 
 // creates a hash from file contents
 func hash_file_content(of file: URL) throws -> String {
-    var handle = try FileHandle(forReadingFrom: file)
+    let handle = try FileHandle(forReadingFrom: file)
     // close the handle at the end, discard the result
     defer { try? handle.close() }
-    let hasher = SHA256()
+    var hasher = SHA256()
     while let chunk = try handle.read(upToCount: 1000), !chunk.isEmpty {
         hasher.update(data: chunk)
     }
