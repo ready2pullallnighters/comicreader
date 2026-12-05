@@ -5,6 +5,7 @@
   <polyline points="28,90 22,96 28,102" fill="none" stroke="#B96543" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="36" y="102" font-size="17" fill="#B96543">Library</text>
   <text x="195" y="102" font-size="17" font-weight="600" fill="#292A28" text-anchor="middle">Details</text>
+  <text x="370" y="102" font-size="17" fill="#B96543" text-anchor="end">Edit</text>
 
   <!-- cover -->
   <rect x="135" y="130" width="120" height="170" rx="6" fill="#6E7B8B"/>
