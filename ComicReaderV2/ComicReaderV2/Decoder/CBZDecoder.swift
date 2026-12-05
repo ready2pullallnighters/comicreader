@@ -31,7 +31,7 @@ func hash_file_content(of file: URL) throws -> String {
 func pages(in folder: URL) throws -> [URL] {
     try FileManager.default
         .contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-        .filter { ["jpg","jpeg","png","webp","gif"].contains($0.pathExtension.lowercased()) }
+        .filter { ["jpg","jpeg","png"].contains($0.pathExtension.lowercased()) }
         .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
 }
 
