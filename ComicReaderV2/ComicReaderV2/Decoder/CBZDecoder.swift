@@ -8,13 +8,7 @@
 import Foundation
 import UniformTypeIdentifiers
 import CryptoKit
-// import ZIPFoundation
-
-// The comic reader will support two types of formats, a pdf and a path to a folder of pngs
-// enum Book {
-//     case pdf(URL)
-//     case images([URL])
-// }
+import ZIPFoundation
 
 // creates a hash from file contents
 func hash_file_content(of file: URL) throws -> String {
@@ -22,23 +16,45 @@ func hash_file_content(of file: URL) throws -> String {
     // close the handle at the end, discard the result
     defer { try? handle.close() }
     var hasher = SHA256()
-    while let chunk = try handle.read(upToCount: 1000), !chunk.isEmpty {
+    // i don't know why claude keeps suggesting to put 1 << 20 it's like some magic number to it
+    while let chunk = try handle.read(upToCount: 1 << 20), !chunk.isEmpty {
         hasher.update(data: chunk)
     }
     return hasher.finalize() .map { String(format: "%02x", $0) } .joined()
 }
 
-func pages(in folder: URL) throws -> [URL] {
+func get_pages(in folder: URL) throws -> [URL] {
     try FileManager.default
+        // only need file names, don't need properties
         .contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
         .filter { ["jpg","jpeg","png"].contains($0.pathExtension.lowercased()) }
         .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
 }
 
+
+// If url comes from fileImport, need url.startAccessingSecurityScopedResource() and url.stopAccessingSecurityScopedResource() outside of this function
 func extract_cbz(at url: URL, to destination_folder: URL) throws -> [URL] {
     // create a folder at id(url)
+    
     let id = try hash_file_content(of: url)
-    try FileManager.default.createDirectory(at: destination_folder.appendingPathComponent(id, isDirectory: true), withIntermediateDirectories: true)
-    // todo, need zip package
-    return []
+    let fm = FileManager.default
+    let true_dst_folder = destination_folder.appendingPathComponent(id, isDirectory: true)
+    try fm.createDirectory(at: true_dst_folder, withIntermediateDirectories: true)
+    // open the file at the url, then unzip it
+    // most of the unzipped stuff we might not need, put inside a temp folder
+    let temp_folder = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? fm.removeItem(at: temp_folder) } // make sure to delete temp_folder eventually
+    try FileManager.default.unzipItem(at: url, to: temp_folder)
+    let useful_stuff = try get_pages(in: temp_folder)
+    var output: [URL] = []
+    for file in useful_stuff {
+        // we don't care about the name of the file anymore, since we can hold a list, this also makes errors far less prone
+        let name = try hash_file_content(of: file) + "." + file.pathExtension
+        let output_path = true_dst_folder.appendingPathComponent(name)
+        if !fm.fileExists(atPath: output_path.path) { // need to convert url to string, to quote claude: "It's a historical quirk. FileManager comes from Objective-C and was path-based at first."
+            try fm.moveItem(at: file, to: output_path)
+        }
+        output.append(output_path)
+    }
+    return output
 }
