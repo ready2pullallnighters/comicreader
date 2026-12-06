@@ -15,7 +15,9 @@ struct edit_comic_view: View {
     @State private var title_text = "" // holds whats typed
     
     @State private var saved_message = "" //this will flip to saved after a save
+
     
+// ##### FUNCTION SAVE COMIC
     private func save_comic() {
         let new_comic = Comic(context: view_context) // like creating an object before writing to a file
         new_comic.title = title_text
@@ -35,6 +37,9 @@ struct edit_comic_view: View {
             print("Failed to save comic: \(error)")
         }
     }
+    
+    
+// #### WHATS ON SCREEN
     var body: some View {
         VStack(alignment: .leading, spacing:20) { // aligns text to left side with 20p space
             

@@ -15,6 +15,8 @@ struct dashboard_view: View {
     
     @State private var comics: [Comic] = [] // initalizes list of comics, starts empty
     
+    
+    // ########## FUNCTION LOAD COMICS
     private func load_comics(){ // builds query think of NSFetchRequest<Comic> like std::vector
         let request: NSFetchRequest<Comic> =  Comic.fetchRequest()//comic. is just to not expect a general request
         
@@ -27,6 +29,9 @@ struct dashboard_view: View {
         }
     }
    
+    
+    
+    // ############ FUNCTION DELETE COMICS
     private func delete_comics(at offsets: IndexSet){ //this function calls on swipe , offset holds row number
         
         for index in offsets { // go through each row swiped
@@ -43,6 +48,7 @@ struct dashboard_view: View {
         }
     }
     
+    // #########  WHATS ON SCREEN	
     var body: some View {// whats on screen
         List{ //makes table that can scroll ( better in long run since its work better with more volume)
             NavigationLink("Add Comic"){
@@ -54,7 +60,7 @@ struct dashboard_view: View {
             //this list comprehension builds rows based off how many comics there are . the reason for foreach and not for is because for doesnt allow the screen to draw , while for each does.
             ForEach(comics) {current_comic in NavigationLink(current_comic.title ?? "Untitled")
                 {
-                    reader_view() // make row
+                    reader_view(comic: current_comic) // make row
                 }
             }
             .onDelete(perform: delete_comics)// tells for each when row swiped delete comic
