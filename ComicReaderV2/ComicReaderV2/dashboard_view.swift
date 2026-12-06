@@ -60,7 +60,7 @@ struct dashboard_view: View {
             //this list comprehension builds rows based off how many comics there are . the reason for foreach and not for is because for doesnt allow the screen to draw , while for each does.
             ForEach(comics) {current_comic in NavigationLink(current_comic.title ?? "Untitled")
                 {
-                    reader_view(comic: current_comic) // make row
+                    reader_view(comic: current_comic) // open reader with tapped comic
                 }
             }
             .onDelete(perform: delete_comics)// tells for each when row swiped delete comic
