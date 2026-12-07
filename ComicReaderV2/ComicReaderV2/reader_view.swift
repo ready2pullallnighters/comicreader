@@ -16,6 +16,9 @@ struct reader_view: View { //reader screen
     
     @State private var current_page: Int16 = 0 // page on screen thats why state is mentioned
     
+    @State private var dark_reader = false // from settings black background if true
+    
+    @State private var large_text = false
     
     // ###### FUNCTIONS
     
@@ -24,6 +27,10 @@ struct reader_view: View { //reader screen
         current_page = comic.last_page  //copy saved pages onto screen
     }
     
+    private func load_settings() {                                         // same keys as settings_view, false if never
+        dark_reader = UserDefaults.standard.bool(forKey: "dark_reader")
+        large_text = UserDefaults.standard.bool(forKey: "large_text")
+    }
     
     private func save_page() {   // copies page back into the comic then saves to disk ( ref to add comic )
         comic.last_page = current_page
@@ -51,27 +58,39 @@ struct reader_view: View { //reader screen
     
     var body: some View { // shows whats on screen
         VStack(spacing:20) {      // stack top to bottom
-            Text(comic.title ?? "Untitled")    // says either the title or defaults to untitled
-                .font(.headline)
-            Text("Page \(current_page + 1)")  // shows page, +1 so it starts at 1 not zero
-            HStack {
-                Button(action: { previous_page()  }) {
-                    Text("Prev")
+                    Text(comic.title ?? "Untitled")    // says either the title or defaults to untitled
+                        .font(large_text ? .title : .headline)  // bigger if large text is on
+            
+                    Text("Page \(current_page + 1)")  // shows page, +1 so it starts at 1 not zero
+                        .font(large_text ? .title2 : .body)  // same idea for page number
+            
+                    Spacer()  // placeholder for where the comic page goes later
+            
+                    HStack {
+                        Button(action: { previous_page()  }) {
+                            Text("Prev")
+                        }
+                        .disabled(current_page == 0) // if page is 0 dont even turn the button on
+                        Spacer()
+                        Button(action: {next_page()  })  {
+                            Text("Next")
+                        }
+                    }
                 }
-                .disabled(current_page == 0)  // if page is 0 dont even turn the button on
-                Spacer()
-                Button(action: {next_page()  })  {
-                    Text("Next")
-                    
-                }
-            }
-            .padding()
-            .navigationTitle("Reader")
-            .onAppear() {   // load save page on screen open (ref to load comics() )
-                load_page()
+                .padding()   // adds spacing around edges (think css)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)  // stretch to fill whole screen so the color covers everything
+        
+                .background(dark_reader ? Color.black : Color.white)  // dark mode from settings
+        
+                .foregroundColor(dark_reader ? .white : .black)  // flip text color so you can still read it
+        
+                .navigationTitle("Reader")
+                .onAppear() {   // load saved page + settings on screen open (ref to load comics() )
+                    load_page()
+                    load_settings()
             }
 
             
         }
     }
-}
+
