@@ -16,6 +16,9 @@ struct edit_comic_view: View {
     
     @State private var saved_message = "" //this will flip to saved after a save
 
+    @State private var show_picker = false
+    // @State private var picked_url: URL? = nil
+
     
 // ##### FUNCTION SAVE COMIC
     private func save_comic() {
@@ -52,12 +55,43 @@ struct edit_comic_view: View {
             Button(action: { save_comic() }) { Text("Save") } // button , first what does, second looks like
                 .disabled(title_text.isEmpty || saved_message == "Saved") //greys out box if empty or saved
             
+            // picker button
+            Button(action: {
+                show_picker = true
+            }) {
+                Text("Add Comic")
+            }
+
             Text(saved_message) // empty until saved
             
             Spacer() // pushes everything to top
         }
         .padding()// adds spacing around edges (think css)
         .navigationTitle("Add Comic")// adds at top 
+        
+        // file importer shown when show picker enabled, allowing cbz and pdf
+        .fileImporter(isPresented: $show_picker, allowedContentTypes: [UTType(filenameExtension: "cbz")!, .pdf], allowsMultipleSelection: false) throws {
+            result in
+            switch result {
+                case .success(let urls):
+                    guard let url = urls.first else {
+                        // option to put error message here if needs one.    
+                        return
+                    }
+                    switch url.pathExtension.lowercased() {
+                        case "cbz":
+                            // todo: extract_cbz
+                            break
+                        case "pdf":
+                            // todo: pdf
+                            break
+                        default:
+                            preconditionFailure("picker allowed \(url.pathExtension)")
+                    }
+                case .failure(let error):
+                    print(error.localizedDescription)
+            }
+        }
         }
     }
 
