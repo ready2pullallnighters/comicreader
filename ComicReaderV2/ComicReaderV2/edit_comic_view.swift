@@ -32,7 +32,7 @@ struct edit_comic_view: View {
         
         new_comic.book_type = "images"
         
-        new_comic.file_name = "" //fills in all five columns for the entity Comic (think of a class assignment )
+        new_comic.folder_id = "" //fills in the columns for the entity Comic, toodols renamed file_name to folder_id
         
         do {
             try view_context.save() // this actually writes it to database

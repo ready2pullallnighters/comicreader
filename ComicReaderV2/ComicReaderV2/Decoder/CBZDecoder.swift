@@ -34,18 +34,18 @@ func get_pages(in folder: URL) throws -> [URL] {
 
 // destination folder is not actually the full folder
 func extract_pdf(at url: URL, to destination_folder: URL) throws -> [URL] {
-    let id  try hash_file_content(of: url)
+    let id = try hash_file_content(of: url)   // fingerprint of the pdf = folder name
     let fm = FileManager.default
     let true_dst_folder = destination_folder.appendingPathComponent(id, isDirectory: true)
     try fm.createDirectory(at: true_dst_folder, withIntermediateDirectories: true)
 
     // now we have dst/<hash>, and we want to move file at url to dst/<hash>/<hash>.pdf
     let name = id + ".pdf"
-    let output_path = folder.appendingPathComponent(name)
+    let output_path = true_dst_folder.appendingPathComponent(name)   // dst/<hash>/<hash>.pdf
     if !fm.fileExists(atPath: output_path.path) {
         try fm.copyItem(at: url, to: output_path)
     }
-    return [name]
+    return [output_path]   // list with the one pdf path
 }
 
 // If url comes from fileImport, need url.startAccessingSecurityScopedResource() and url.stopAccessingSecurityScopedResource() outside of this function
