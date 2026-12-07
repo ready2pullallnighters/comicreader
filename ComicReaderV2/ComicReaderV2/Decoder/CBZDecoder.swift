@@ -10,6 +10,19 @@ import UniformTypeIdentifiers
 import CryptoKit
 import ZIPFoundation
 
+// returns the comics folder, which is "comics" under root. placed here because it is convenient
+func comics_folder() throws -> URL {
+    let support = try FileManager.default.url(
+        for: .applicationSupportDirectory,
+        in: .userDomainMask,
+        appropriateFor: nil,
+        create: true
+    )
+    let folder = support.appendingPathComponent("comics", isDirectory: true)
+    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+    return folder
+}
+
 // creates a hash from file contents
 func hash_file_content(of file: URL) throws -> String {
     let handle = try FileHandle(forReadingFrom: file)
@@ -32,9 +45,11 @@ func get_pages(in folder: URL) throws -> [URL] {
 }
 
 
-// destination folder is not actually the full folder
-func extract_pdf(at url: URL, to destination_folder: URL) throws -> [URL] {
-    let id = try hash_file_content(of: url)   // fingerprint of the pdf = folder name
+// destination folder is not actually the full folder]
+// if destination_folder is not provided, it defaults to comics_folder()
+func extract_pdf(at url: URL, to destination_folder: URL? = nil) throws -> [URL] {
+    let destination_folder = try destination_folder ?? comics_folder()
+    let id = try hash_file_content(of: url)
     let fm = FileManager.default
     let true_dst_folder = destination_folder.appendingPathComponent(id, isDirectory: true)
     try fm.createDirectory(at: true_dst_folder, withIntermediateDirectories: true)
@@ -49,8 +64,9 @@ func extract_pdf(at url: URL, to destination_folder: URL) throws -> [URL] {
 }
 
 // If url comes from fileImport, need url.startAccessingSecurityScopedResource() and url.stopAccessingSecurityScopedResource() outside of this function
-func extract_cbz(at url: URL, to destination_folder: URL) throws -> [URL] {
-    // create a folder at id(url)
+// if destination_folder is not provided, it defaults to comics_folder()
+func extract_cbz(at url: URL, to destination_folder: URL? = nil) throws -> [URL] {
+    let destination_folder = try destination_folder ?? comics_folder()
     
     let id = try hash_file_content(of: url)
     let fm = FileManager.default
