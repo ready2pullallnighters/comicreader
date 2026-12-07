@@ -214,11 +214,11 @@ own hash, so their reading order is kept in `Comic.pages` (a `[String]` list
 of file names). A PDF is stored as `<hash>.pdf`, and `pages` holds just that
 one name. `Comic.book_type` is a plain `"cbz"` or `"pdf"` string for now.
 
-Still to add to the `Comic` entity: `status`, `notes`, `page_count`, and a
-`Bookmark` entity. The leftover template entity `Item` can be removed.
+Still to add to the `Comic` entity: `notes`, and a `Bookmark` entity. The
+leftover template entity `Item` can be removed.
 
 ### Swift language (lecture 2)
-- [ ] `enum ReadingStatus: String, CaseIterable` stored as `Comic.status`
+- [x] `enum ReadingStatus: String, CaseIterable` stored as `Comic.status`
 - [ ] `enum ComicFormat: String` (`cbz`, `pdf`) stored as `Comic.book_type`
 - [ ] `enum ComicContent` with associated values (`.pdf`, `.images`) used by the reader
 - [x] Optionals from Core Data handled with `??`, `if let` and `guard let`
@@ -253,7 +253,7 @@ Still to add to the `Comic` entity: `status`, `notes`, `page_count`, and a
 - [ ] Delete: swipe to delete a comic, remove a bookmark
 
 ### Other storage (lecture 9)
-- [ ] `UserDefaults` for every setting
+- [x] `UserDefaults` for every setting
 - [x] `FileManager` puts the imported CBZ or PDF in the comic's `<hash>/` folder
 - [ ] Deleting a comic removes its folder
 - [ ] Importing the same file twice is caught by the hash in `Comic.folder_id`
