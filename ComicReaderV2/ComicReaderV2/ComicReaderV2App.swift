@@ -18,6 +18,7 @@ struct ComicReaderV2App: App {
                 title_view() //assignment of first screen
             }
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
+                .task { load_samples(context: persistenceController.container.viewContext ) }
         }
     }
 }
