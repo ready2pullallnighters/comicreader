@@ -198,61 +198,71 @@ System font everywhere. 16 pt side margins, 14 pt corner radius on groups.
 
 ## Course checklist
 
-Everything here is already in the design above. Tick each box when it is
-built and working, and use the list as the outline for the presentation.
+Tick each box when it is built and working, and use the list as the
+outline for the presentation.
+
+This list follows the code as built, which differs from the design above:
+the entity is `Comic` (not `Book`), the screens are `title_view`,
+`dashboard_view`, `edit_comic_view`, `settings_view` and `reader_view`, and
+there is no separate Book Details screen. Its status picker and notes live in
+`edit_comic_view`, and its bookmarks live in `reader_view`. A comic's folder is
+named by the SHA-256 of its file, and that hash is stored in `Comic.file_name`.
+
+Still to add to the `Comic` entity: `status`, `notes`, `page_count`, and a
+`Bookmark` entity. The leftover template entity `Item` can be removed.
 
 ### Swift language (lecture 2)
-- [ ] `enum ReadingStatus: String, CaseIterable` stored as `Book.status`
-- [ ] `enum BookFormat: String` stored as `Book.format`
-- [ ] `enum BookContent` with associated values (`.pdf`, `.images`) used by the reader
-- [ ] Optionals from Core Data handled with `??`, `if let` and `guard let`
-- [ ] `extension Book` with computed properties: `progress`, `statusValue`, `bookmarkList`
+- [ ] `enum ReadingStatus: String, CaseIterable` stored as `Comic.status`
+- [ ] `enum ComicFormat: String` (`cbz`, `pdf`) stored as `Comic.book_type`
+- [ ] `enum ComicContent` with associated values (`.pdf`, `.images`) used by the reader
+- [x] Optionals from Core Data handled with `??`, `if let` and `guard let`
+- [ ] `extension Comic` with computed properties: `progress`, `status_value`, `bookmark_list`
 - [ ] Closures: `.onDelete`, button actions, sorting bookmarks
 - [ ] Structs for views, a class for `ReaderModel`
 
 ### Layout (lectures 6 and 11)
-- [ ] `VStack` + `Spacer` on the Title screen to push the button down
-- [ ] `HStack` + leading-aligned `VStack` in the library row
+- [x] `VStack` + `Spacer` in `title_view` to push the button down
+- [ ] `HStack` + leading-aligned `VStack` in the `dashboard_view` row
 - [ ] Modifiers for appearance (`.font`, `.foregroundColor`), layout (`.padding`, `.frame`) and behavior (`.disabled`)
-- [ ] `GeometryReader` in our own `ProgressBar` view
+- [ ] `GeometryReader` in our own `progress_bar` view
 
 ### Lists (lectures 7 and 11)
-- [ ] Library `List` + `ForEach` over Core Data books
-- [ ] `.onDelete` with an `EditButton` in the toolbar
-- [ ] `ForEach(ReadingStatus.allCases)` for the status picker
+- [x] `dashboard_view` `List` + `ForEach` over Core Data comics
+- [x] `.onDelete` with an `EditButton` in the toolbar
+- [ ] `ForEach(ReadingStatus.allCases)` for the status picker in `edit_comic_view`
 
 ### Navigation (lecture 8)
-- [ ] Flat: `TabView` with Library and Settings
-- [ ] Hierarchical: `NavigationStack` + `NavigationLink`, Library → Book Details → Reader
-- [ ] Modal: Add / Edit Book as a `.sheet` with Cancel and Save
-- [ ] Toolbar items: Edit, +, Edit (details), bookmark (reader)
+- [ ] Flat: `TabView` with `dashboard_view` and `settings_view`
+- [ ] Hierarchical: `NavigationStack` + `NavigationLink`, `title_view` → `dashboard_view` → `reader_view`
+- [ ] Modal: `edit_comic_view` as a `.sheet` with Cancel and Save
+- [ ] Toolbar items: Edit and + (dashboard), Edit and bookmark (reader)
 
 ### Core Data (lecture 9)
-- [ ] `ComicReaderV2.xcdatamodeld` with `Book` and `Bookmark` entities
-- [ ] One-to-many relationship `Book.bookmarks`, delete rule Cascade
-- [ ] `PersistenceController.shared` like the lecture demo
-- [ ] Create: add a book, add a bookmark
-- [ ] Read: `NSFetchRequest` with `NSSortDescriptor` (Recent or Title from Settings)
-- [ ] Update: edit form, status, notes, current page, last opened
-- [ ] Delete: swipe to delete a book, remove a bookmark
+- [ ] `ComicReaderV2.xcdatamodeld` with `Comic` and `Bookmark` entities
+- [ ] One-to-many relationship `Comic.bookmarks`, delete rule Cascade
+- [x] `PersistenceController.shared` like the lecture demo
+- [ ] Create: add a comic, add a bookmark
+- [ ] Read: `NSFetchRequest` with `NSSortDescriptor` (`date_added` or `title`, from Settings)
+- [ ] Update: edit form, status, notes, `last_page`
+- [ ] Delete: swipe to delete a comic, remove a bookmark
 
 ### Other storage (lecture 9)
 - [ ] `UserDefaults` for every setting
-- [ ] `FileManager` copies the imported CBZ or PDF into `Documents/Books/<id>/`
-- [ ] Deleting a book removes its folder
-- [ ] Importing the same file twice is caught by `contentHash`
-- [ ] CBZ decoder (`Decoder/`) unzips pages into `pages/`, in natural sort order
+- [ ] `FileManager` puts the imported CBZ or PDF in the comic's `<hash>/` folder
+- [ ] Deleting a comic removes its folder
+- [ ] Importing the same file twice is caught by the hash in `Comic.file_name`
+- [ ] CBZ decoder (`extract_cbz` in `Decoder/CBZDecoder.swift`) unzips pages, kept in reading order
 - [ ] PDF page count and cover from PDFKit
 
 ### SwiftUI state (lecture 11)
 - [ ] `@State` + `$binding` for form `TextField`s, toggles, pickers and the slider
-- [ ] Add and Edit share one form (`book == nil` means Add), filled in `onAppear`
-- [ ] `@ObservedObject var book: Book` on Book Details so it refreshes after an edit
-- [ ] `ReaderModel: ObservableObject` with `@Published var currentPage`
+- [ ] Add and Edit share `edit_comic_view` (`comic == nil` means Add), filled in `onAppear`
+- [ ] `@ObservedObject var comic: Comic` in `reader_view` so it refreshes after an edit
+- [ ] `ReaderModel: ObservableObject` with `@Published var current_page`
 
 ### Swift DSL (lecture 10)
-- [ ] `SettingsSection` container that takes `@ViewBuilder` content
+- [ ] `settings_section` container that takes `@ViewBuilder` content
 
 ### Stretch, only if everything above is done
 - [ ] HTTP + JSON (labs 1–3): back up and restore the library to the lab's Swift server
-- [ ] Generative AI (lectures 12–13): Recap button on Book Details that summarizes your notes
+- [ ] Generative AI (lectures 12–13): Recap button in `edit_comic_view` that summarizes your notes
