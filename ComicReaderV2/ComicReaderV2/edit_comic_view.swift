@@ -63,6 +63,7 @@ struct edit_comic_view: View {
             }
 
             Text(saved_message) // empty until saved
+            .foregroundColor(.secondary) // gray text, for less important, like a status message
             
             Spacer() // pushes everything to top
         }
