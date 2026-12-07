@@ -14,7 +14,7 @@ struct ComicReaderV2App: App {
 
     var body: some Scene {
         WindowGroup { // this is landing page
-            NavigationStack(){ //gives us back and forth ability
+            NavigationStack { //gives us back and forth ability
                 title_view() //assignment of first screen
             }
                 .environment(\.managedObjectContext, persistenceController.container.viewContext)
