@@ -20,8 +20,8 @@ struct settings_view: View {
 // #### FUNCTIONS
     
     private func load_settings() {
-        UserDefaults.standard.set(dark_reader, forKey: dark_reader_key)  // . standard for shared settings store ( global sertting )
-        UserDefaults.standard.set(large_text, forKey: large_text_key)
+        UserDefaults.standard.bool(forKey: dark_reader_key)  // . standard for shared settings store ( global sertting )
+        UserDefaults.standard.bool( forKey: large_text_key)
     }
     
     
