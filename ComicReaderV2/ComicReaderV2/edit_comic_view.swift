@@ -25,7 +25,7 @@ struct edit_comic_view: View {
     @State private var picked_id: String? = nil
     // return of extract_*()
     @State private var picked_pages: [String] = []
-    // @State private var picked_url: URL? = nil
+    @State private var picked_page_count: Int = 0
 
 
     
@@ -37,7 +37,8 @@ struct edit_comic_view: View {
         new_comic.date_added = Date()
         
         new_comic.last_page = 0
-        
+
+        new_comic.page_count = Int16(picked_page_count)
         new_comic.book_type = picked_type
         new_comic.folder_id = picked_id
         new_comic.pages = picked_pages 
@@ -62,7 +63,7 @@ struct edit_comic_view: View {
                 .textFieldStyle(RoundedBorderTextFieldStyle())// rounded box to make it look nice
             
             Button(action: { save_comic() }) { Text("Save") } // button , first what does, second looks like
-                .disabled(title_text.isEmpty || saved_message == "Saved") //greys out box if empty or saved
+                .disabled(title_text.isEmpty || picked_id == nil || saved_message == "Saved") //greys out box if empty or saved
             
             // picker button
             Button(action: {
@@ -90,37 +91,21 @@ struct edit_comic_view: View {
                         return
                     }
                     switch url.pathExtension.lowercased() {
-                        case "cbz":
-                        do {
-                            guard url.startAccessingSecurityScopedResource() else {
-                                saved_message = "can't open the file"
-                                return
-                            }
-                            defer {url.stopAccessingSecurityScopedResource()}
-                            let id = try hash_file_content(of: url)
-                            let files = try extract_cbz(at: url)
-                            // now that the file is extracted and saved, add to comics coredata
-                            picked_id = id
-                            picked_type = "cbz"
-                            picked_pages = files.map { $0.lastPathComponent }
-                        } catch {
-                            saved_message = "extracting cbz failed"
-                        }
-                        case "pdf":
+                        case "cbz", "pdf":
                             do {
-                            guard url.startAccessingSecurityScopedResource() else {
-                                saved_message = "can't open the file"
-                                return
-                            }
-                            defer {url.stopAccessingSecurityScopedResource()}
-                            let id = try hash_file_content(of: url)
-                            let files = try extract_pdf(at: url)
-                            
-                            picked_id = id
-                            picked_type = "pdf"
-                            picked_pages = files.map { $0.lastPathComponent }
+                                guard url.startAccessingSecurityScopedResource() else {
+                                    saved_message = "can't open the file"
+                                    return
+                                }
+                                defer {url.stopAccessingSecurityScopedResource()}
+                                let (type, id, pages, page_count) = try import_comic(at: url)
+                                // now that the file is extracted and saved, add to comics coredata
+                                picked_id = id
+                                picked_type = type
+                                picked_pages = pages
+                                picked_page_count = page_count
                             } catch {
-                                saved_message = "extracting pdf failed"
+                                saved_message = "extracting failed"
                             }
                         default:
                             preconditionFailure("picker allowed \(url.pathExtension)")

@@ -1,11 +1,17 @@
 import Foundation
 import CoreData
+import PDFKit
 
-func import_comic(at url: URL) throws -> (type: String, id: String, pages: [String]) {
+func import_comic(at url: URL) throws -> (type: String, id: String, pages: [String], page_count: Int) {
     let id = try hash_file_content(of: url)
     switch url.pathExtension.lowercased() {
-        case "cbz": return ("cbz", id, try extract_cbz(at: url).map { $0.lastPathComponent })
-        case "pdf": return ("pdf", id, try extract_pdf(at: url).map { $0.lastPathComponent })
+        case "cbz":
+            let files =  try extract_cbz(at: url)
+            return ("cbz", id, files.map { $0.lastPathComponent }, files.count)
+        case "pdf":
+            let files = try extract_pdf(at: url)
+            let page_count = PDFDocument(url: files[0])?.pageCount ?? 0
+            return ("pdf", id, files.map { $0.lastPathComponent }, page_count)
         default: throw CocoaError(.fileReadUnknown)
     }
 }
@@ -24,7 +30,7 @@ func load_samples(context: NSManagedObjectContext) {
     else { return }
     for file in files where ["cbz", "pdf"].contains(file.pathExtension.lowercased()) {
         do {
-            let (type, id, pages) = import_comic(file)
+            let (type, id, pages, page_count) = try import_comic(at: file)
             
             // skip if already imported
             let request: NSFetchRequest<Comic> = Comic.fetchRequest()
@@ -39,9 +45,11 @@ func load_samples(context: NSManagedObjectContext) {
             comic.book_type = type
             comic.folder_id = id
             comic.pages = pages
+            comic.page_count = Int16(page_count)
         } catch {
             print("failed", file)
         }
     }
+    try? context.save()
     #endif
 }
