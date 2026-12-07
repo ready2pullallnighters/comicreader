@@ -26,7 +26,7 @@ func proj_root() -> URL {
 func load_samples(context: NSManagedObjectContext) {
     #if DEBUG
     let samples = proj_root().appendingPathComponent("samples")
-    guard let fiels = try? FileManager.default.contentsOfDirectory(at: samples, includingPropertiesForKeys: nil)
+    guard let files = try? FileManager.default.contentsOfDirectory(at: samples, includingPropertiesForKeys: nil)
     else { return }
     for file in files where ["cbz", "pdf"].contains(file.pathExtension.lowercased()) {
         do {
