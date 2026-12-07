@@ -58,7 +58,7 @@ struct reader_view: View { //reader screen
                 Button(action: { previous_page()  }) {
                     Text("Prev")
                 }
-                .disabled(current_page == 0) // if page is 0 dont even turn the button on
+                .disabled(current_page == 0)  // if page is 0 dont even turn the button on
                 Spacer()
                 Button(action: {next_page()  })  {
                     Text("Next")

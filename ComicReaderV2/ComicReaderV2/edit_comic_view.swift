@@ -7,6 +7,7 @@
 
 import SwiftUI
 import CoreData // passes comic class and context
+import UniformTypeIdentifiers
 
 struct edit_comic_view: View {
     
@@ -70,8 +71,8 @@ struct edit_comic_view: View {
         .padding()// adds spacing around edges (think css)
         .navigationTitle("Add Comic")// adds at top 
         
-        // file importer shown when show picker enabled, allowing cbz and pdf
-        .fileImporter(isPresented: $show_picker, allowedContentTypes: [UTType(filenameExtension: "cbz")!, .pdf], allowsMultipleSelection: false) throws {
+        // file importer shown when show picker enabled, allowing cbz and pdf add by ethan Chien
+        .fileImporter(isPresented: $show_picker, allowedContentTypes: [UTType(filenameExtension: "cbz")!, .pdf], allowsMultipleSelection: false)  {
             result in
             switch result {
                 case .success(let urls):
