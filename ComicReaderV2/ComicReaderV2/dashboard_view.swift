@@ -65,6 +65,7 @@ struct dashboard_view: View {
             }
             .onDelete(perform: delete_comics)// tells for each when row swiped delete comic
         }
+        .toolbar { EditButton() } // lets you bulk delete items by going into edit mode
         .onAppear{ // reason for on appear is incase you add a comic
             load_comics()
         }
