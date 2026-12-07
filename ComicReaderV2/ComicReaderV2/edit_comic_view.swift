@@ -92,7 +92,7 @@ struct edit_comic_view: View {
                     switch url.pathExtension.lowercased() {
                         case "cbz":
                         do {
-                            guard url.startAccessingSecurityScopedResource() {
+                            guard url.startAccessingSecurityScopedResource() else {
                                 saved_message = "can't open the file"
                                 return
                             }
@@ -108,7 +108,7 @@ struct edit_comic_view: View {
                         }
                         case "pdf":
                             do {
-                            guard url.startAccessingSecurityScopedResource() {
+                            guard url.startAccessingSecurityScopedResource() else {
                                 saved_message = "can't open the file"
                                 return
                             }
