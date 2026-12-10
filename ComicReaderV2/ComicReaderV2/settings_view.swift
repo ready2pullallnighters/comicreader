@@ -2,7 +2,7 @@
 //  settings_view.swift
 //  ComicReaderV2
 //
-//  Created by Bryan Orozco on 12/4/26.
+//  Created by Bryan Orozco and Ethan Chien on 12/4/26.
 //
 
 import SwiftUI

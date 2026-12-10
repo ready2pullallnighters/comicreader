@@ -1,3 +1,10 @@
+//
+//  import_comics.swift
+//  ComicReaderV2
+//
+//  Created by Ethan Chien on 12/4/26.
+//
+
 import Foundation
 import CoreData
 import PDFKit

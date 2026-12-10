@@ -1,5 +1,5 @@
 //
-//  SwiftUIView.swift
+//  reader_view.swift
 //  ComicReaderV2
 //
 //  Created by Bryan Orozco on 12/4/26.
@@ -70,6 +70,7 @@ struct reader_view: View { //reader screen
         if current_page > 0 {      // edge case incase someone tries to go back past 0
             current_page -= 1
             save_page()
+            load_image()
         }
     }
     
@@ -109,7 +110,7 @@ struct reader_view: View { //reader screen
                     HStack {
                         Button(action: { previous_page()  }) {
                             Text("Prev")
-                        }   
+                        }
                         .disabled(current_page == 0) // if page is 0 dont even turn the button on
                         Spacer()
                         Button(action: {next_page()  })  {
