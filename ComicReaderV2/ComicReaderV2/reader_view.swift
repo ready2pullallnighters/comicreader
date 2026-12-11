@@ -25,6 +25,8 @@ struct reader_view: View { //reader screen
     
     @State private var large_text = false
     
+    @State private var status: ReadingStatus = .reading // reading, on hold or finished
+    
     private let dark_background = Color.black
     
     private let light_background = Color.white
@@ -81,6 +83,17 @@ struct reader_view: View { //reader screen
     }
     
     
+    private func save_status(_ new_status: ReadingStatus) { // copies status into the comic then saves
+        status = new_status
+        comic.status_value = new_status
+        do {
+            try view_context.save()
+        } catch {
+            print("failed to save status: \(error)")
+        }
+    }
+    
+    
     private func previous_page() {  // back one page
         if current_page > 0 {      // edge case incase someone tries to go back past 0
             current_page -= 1
@@ -106,6 +119,13 @@ struct reader_view: View { //reader screen
             
                     Text("Page \(current_page + 1)")  // shows page, +1 so it starts at 1 not zero
                         .font(large_text ? .title2 : .body)  // same idea for page number
+            
+            Picker("Status", selection: Binding(get: { status }, set: { save_status($0) })) { // saves on every pick
+                ForEach(ReadingStatus.allCases, id: \.self) { option in
+                    Text(option.rawValue.replacingOccurrences(of: "_", with: " ").capitalized).tag(option)
+                }
+            }
+            .pickerStyle(.segmented) // one row of buttons
             
             if let image = page_image { // only if picture loaded
                 Image(uiImage: image)   // show page
@@ -145,6 +165,7 @@ struct reader_view: View { //reader screen
                 .navigationTitle("Reader")
                 .onAppear() {   // load saved page + settings on screen open (ref to load comics() )
                     load_page()
+                    status = comic.status_value
                     load_settings()
                     load_image()
             }
