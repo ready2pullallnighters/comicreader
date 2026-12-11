@@ -7,6 +7,7 @@
 
 import SwiftUI
 import CoreData
+import PDFKit
 
 struct reader_view: View { //reader screen
     
@@ -17,6 +18,8 @@ struct reader_view: View { //reader screen
     @State private var current_page: Int16 = 0 // page on screen thats why state is mentioned
     
     @State private var page_image: UIImage? = nil // either picture or nothing
+
+    @State private var pdf_document: PDFDocument? = nil // opened once, only for pdf comics
     
     @State private var dark_reader = false // from settings black background if true
     
@@ -43,6 +46,18 @@ struct reader_view: View { //reader screen
         guard let folder = try? comics_folder() else { return} // where all comics are , give up if cant get it
         guard let id = comic.folder_id else {return}
         guard let pages = comic.pages else {return}
+
+        if comic.book_type == "pdf" {   // a pdf is one file, so draw the page from it
+            if pdf_document == nil {
+                guard let file_name = pages.first else { return }
+                pdf_document = PDFDocument(url: folder.appendingPathComponent(id).appendingPathComponent(file_name))
+            }
+            guard let page = pdf_document?.page(at: Int(current_page)) else { return }
+            let size = page.bounds(for: .mediaBox).size
+            page_image = page.thumbnail(of: CGSize(width: size.width * 2, height: size.height * 2), for: .mediaBox) // x2 so it stays sharp
+            return
+        }
+
         guard Int(current_page) < pages.count else {return}  // edge case incase out of bounds
         
         let file_name = pages[Int(current_page)] // turn into int since swift list index has to be int

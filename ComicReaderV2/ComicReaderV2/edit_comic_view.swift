@@ -32,8 +32,8 @@ struct edit_comic_view: View {
 // ##### FUNCTION SAVE COMIC
     private func save_comic() {
         let new_comic = Comic(context: view_context) // like creating an object before writing to a file
-        new_comic.title = title_text
-        
+        new_comic.title = title_text.trimmingCharacters(in: .whitespaces)
+
         new_comic.date_added = Date()
         
         new_comic.last_page = 0
@@ -63,7 +63,7 @@ struct edit_comic_view: View {
                 .textFieldStyle(RoundedBorderTextFieldStyle())// rounded box to make it look nice
             
             Button(action: { save_comic() }) { Text("Save") } // button , first what does, second looks like
-                .disabled(title_text.isEmpty || picked_id == nil || saved_message == "Saved") //greys out box if empty or saved
+                .disabled(title_text.trimmingCharacters(in: .whitespaces).isEmpty || picked_id == nil || saved_message == "Saved") //greys out box if empty or saved
             
             // picker button
             Button(action: {
@@ -104,6 +104,9 @@ struct edit_comic_view: View {
                                 picked_type = type
                                 picked_pages = pages
                                 picked_page_count = page_count
+                                if title_text.isEmpty {
+                                    title_text = title_from_file(url) // fill in a title if none typed yet
+                                }
                             } catch {
                                 saved_message = "extracting failed"
                             }
